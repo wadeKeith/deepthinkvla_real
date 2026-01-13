@@ -1,0 +1,48 @@
+<launch>
+  <!-- Start dual Piper drivers (control mode) -->
+  <include file="$(find piper)/launch/start_double_piper.launch">
+    <arg name="mode" value="1" />
+    <arg name="auto_enable" value="true" />
+  </include>
+
+  <!-- DeepThinkVLA policy bridge -->
+  <node name="deepthinkvla_double_piper_policy"
+        pkg="deepthinkvla_ros"
+        type="double_piper_policy_node.py"
+        output="screen">
+    <!-- 频率（Hz） -->
+    <param name="rate_hz" value="20.0" />
+
+    <!-- 反馈（来自 start_double_piper.launch 的 remap） -->
+    <param name="left_state_topic" value="/puppet/joint_left" />
+    <param name="right_state_topic" value="/puppet/joint_right" />
+
+    <!-- 控制（发送到两只 piper_start_ms_node.py 的 /master/joint_states remap 端） -->
+    <param name="left_cmd_topic" value="/left_joint_states" />
+    <param name="right_cmd_topic" value="/right_joint_states" />
+
+    <!-- 夹爪行程（米），0~0.08 对应 0~80000 -->
+    <param name="gripper_min" value="0.0" />
+    <param name="gripper_max" value="0.08" />
+
+    <!-- 如果你不依赖 piper 节点的 auto_enable，也可以改成 true 额外发一次 /enable_flag -->
+    <param name="publish_enable_flag" value="false" />
+
+    <!-- 策略加载：把这里替换成 deepthinkvla 的 eval/policy 类 -->
+    <!-- 方案A：直接指定你写的 policy 类（推荐，性能最好） -->
+    <!-- <param name="policy_class" value="your_pkg.your_mod:YourDeepThinkVLAPolicy" /> -->
+    <!-- <rosparam param="policy_kwargs">
+      model_path: /abs/path/to/checkpoint
+      device: cuda:0
+    </rosparam> -->
+
+    <!-- 方案B：把 deepthinkvla 的 eval 推理函数当成 callable（最省改动） -->
+    <!-- callable 需要返回 {"left":[7], "right":[7]} 或 PolicyOutput -->
+    <param name="policy_class" value="deepthinkvla_ros.policies:CallablePolicy" />
+    <rosparam param="policy_kwargs">
+      fn_path: deepthinkvla_ros.example_deepthinkvla_eval:infer_step
+    </rosparam>
+  </node>
+</launch>
+
+
