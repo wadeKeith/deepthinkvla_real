@@ -1,3 +1,7 @@
 .catkin_workspace
 build/
 devel/
+keithyc/
+yinchenghust/
+__pycache__/
+CMakeLists.txt

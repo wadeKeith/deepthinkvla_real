@@ -1,13 +1,13 @@
 <launch>
     <!-- unique camera name-->
     <arg name="camera_name" default="camera"/>
-    <arg name="3d_sensor" default="dabai"/>
+    <arg name="3d_sensor" default="astra"/>
     <arg name="device_num" default="3"/>
     
     <!-- 相机topic前缀 -->
     <arg name="camera1_prefix" default="r"/>
-    <arg name="camera2_prefix" default="l"/>
-    <arg name="camera3_prefix" default="f"/>
+    <arg name="camera2_prefix" default="f"/>
+    <arg name="camera3_prefix" default="l"/>
 
     <!-- 相机序列号 -->
     
