@@ -253,7 +253,7 @@ def model_inference(args, config, ros_operator):
                     # print(f"doing action: {act}")
                 t += 1
                 
-                print("Published Step", t)
+                # print("Published Step", t)
                 pre_action = action.copy()
 
 # ROS operator class
