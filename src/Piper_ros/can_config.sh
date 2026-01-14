@@ -92,7 +92,7 @@
 #-------------------------------------------------------------------------------------------------#
 
 # 预定义的 CAN 模块数量
-EXPECTED_CAN_COUNT=2
+EXPECTED_CAN_COUNT=3
 
 if [ "$EXPECTED_CAN_COUNT" -eq 1 ]; then
     # 默认的 CAN 名称，用户可以通过命令行参数设定
@@ -110,6 +110,7 @@ if [ "$EXPECTED_CAN_COUNT" -ne 1 ]; then
     declare -A USB_PORTS 
     USB_PORTS["1-13:1.0"]="left_piper:1000000"
     USB_PORTS["1-12:1.0"]="right_piper:1000000"
+    USB_PORTS["1-2:1.0"]="can0:500000"
 
 fi
 

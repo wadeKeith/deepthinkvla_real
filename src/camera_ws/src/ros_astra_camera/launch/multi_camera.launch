@@ -1,7 +1,7 @@
 <launch>
     <!-- unique camera name-->
     <arg name="camera_name" default="camera"/>
-    <arg name="3d_sensor" default="astra"/>
+    <arg name="3d_sensor" default="dabai"/>
     <arg name="device_num" default="3"/>
     
     <!-- 相机topic前缀 -->
@@ -12,9 +12,9 @@
     <!-- 相机序列号 -->
     
 
-    <arg name="camera1_serila_number" default="CC1T35300PB"/>
-    <arg name="camera2_serila_number" default="CC1T35300CP"/>
-    <arg name="camera3_serila_number" default="CC1T353006P"/> 
+    <arg name="camera1_serila_number" default="CC1T35300CX"/>
+    <arg name="camera2_serila_number" default="CC1T3530095"/>
+    <arg name="camera3_serila_number" default="CC1T3530089"/> 
 
     <!-- <arg name="camera1_serila_number" default="$(env camera00_serial_num)"/>
     <arg name="camera2_serila_number" default="$(env camera01_serial_num)"/>

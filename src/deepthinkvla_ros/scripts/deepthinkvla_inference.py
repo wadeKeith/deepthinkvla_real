@@ -612,7 +612,7 @@ def get_arguments():
     parser.add_argument('--pretrained_model_name_or_path', type=str, required=False, default = "keithyc/deepthinkvla_robotwin_cot")
 
     parser.add_argument('--instruction', type=str, 
-                        default = "Use the left arm for the rounded bowl with light blue color, place it, and stack the rounded bowl with light blue color with the right arm.")
+                        default = "Put the metal and glass black phone atop the phone holder with cutout underneath.")
     
     args = parser.parse_args()
     return args

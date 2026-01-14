@@ -28,3 +28,4 @@ ipython==8.12.3
 # rospkg==1.5.0
 empy==3.3.4
 imageio==2.34.0
+modelscope
